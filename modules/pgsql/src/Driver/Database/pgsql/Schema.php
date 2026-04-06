@@ -777,7 +777,7 @@ EOD;
     // Remove leading and trailing quotes because the index name is in a WHERE
     // clause and not used as an identifier.
     $constraint_name = str_replace('"', '', $constraint_name);
-    return (bool) $this->connection->query("SELECT 1 FROM pg_constraint WHERE conname = '$constraint_name'")->fetchField();
+    return (bool) $this->connection->query("SELECT 1 FROM pg_constraint WHERE conname = :constraint_name", [':constraint_name' => $constraint_name])->fetchField();
   }
 
   /**
